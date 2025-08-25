@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio - María del Mar Luna Castañeda</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables de colores */
+        :root {
+            --color-primario: #6a11cb;
+            --color-secundario: #2575fc;
+            --color-texto: #333;
+            --color-fondo: #f9f9f9;
+            --color-blanco: #ffffff;
+            --color-sombra: rgba(0, 0, 0, 0.1);
+        }
+
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--color-texto);
+            background-color: var(--color-fondo);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 20px;
+            color: var(--color-primario);
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+            color: var(--color-blanco);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px var(--color-sombra);
+        }
+
+        /* Header y navegación */
+        header {
+            background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+            color: var(--color-blanco);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px var(--color-sombra);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: #ffeb3b;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: var(--color-blanco);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #ffeb3b;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(rgba(106, 17, 203, 0.8), rgba(37, 117, 252, 0.8)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23f8f9fa"/><path d="M0 0L100 100" stroke="%23e9ecef" stroke-width="1"/><path d="M100 0L0 100" stroke="%23e9ecef" stroke-width="1"/></svg>');
+            background-size: cover;
+            color: var(--color-blanco);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--color-blanco);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            background-color: var(--color-blanco);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: var(--color-primario);
+            border: 5px solid var(--color-blanco);
+        }
+
+        /* Sobre mí */
+        .about {
+            background-color: var(--color-blanco);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-img {
+            flex: 1;
+            text-align: center;
+            font-size: 15rem;
+            color: var(--color-primario);
+        }
+
+        /* Habilidades */
+        .skills {
+            background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+            color: var(--color-blanco);
+        }
+
+        .skills h2 {
+            color: var(--color-blanco);
+            text-align: center;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .skill-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        /* Proyectos */
+        .projects {
+            background-color: var(--color-blanco);
+        }
+
+        .projects h2 {
+            text-align: center;
+        }
+
+        .project {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 60px;
+            align-items: center;
+        }
+
+        .project:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .project-img {
+            flex: 1;
+            height: 300px;
+            background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: var(--color-blanco);
+        }
+
+        .project-info {
+            flex: 1;
+        }
+
+        /* Contacto */
+        .contact {
+            background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+            color: var(--color-blanco);
+        }
+
+        .contact h2 {
+            color: var(--color-blanco);
+            text-align: center;
+        }
+
+        .contact-container {
+            display: flex;
+            gap: 50px;
+            margin-top: 50px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-form {
+            flex: 1;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: var(--color-blanco);
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        .social-links {
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            color: var(--color-blanco);
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--color-secundario);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .about-content,
+            .project,
+            .project:nth-child(even),
+            .contact-container {
+                flex-direction: column;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            nav ul {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">Maria Del Mar<span>Luna Castañeda</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#sobre-mi">Sobre Mí</a></li>
+                    <li><a href="#habilidades">Habilidades</a></li>
+                    <li><a href="#proyectos">Proyectos</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <div class="hero-img">
+                <i class="fas fa-user"></i>
+            </div>
+            <h1>María del Mar Luna Castañeda</h1>
+            <p>Ingeniera de Sistemas especializada en Java, Python e Inteligencia Artificial</p>
+            <a href="#contacto" class="btn">Contactarme</a>
+        </div>
+    </section>
+
+    <!-- Sobre Mí -->
+    <section id="sobre-mi" class="about">
+        <div class="container">
+            <h2>Sobre Mí</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Soy Ingeniera de Sistemas con experiencia en el desarrollo de software utilizando lenguajes como Java y Python. Mi pasión por la tecnología me ha llevado a especializarme en el campo de la Inteligencia Artificial, donde he desarrollado proyectos innovadores que combinan técnicas avanzadas de machine learning y deep learning.</p>
+                    <p>Me considero una profesional proactiva, con capacidad para trabajar en equipo y resolver problemas complejos. Siempre estoy buscando aprender nuevas tecnologías y metodologías para mantenerme actualizada en un campo tan dinámico como la ingeniería de sistemas.</p>
+                    <p>Mi objetivo es formar parte de proyectos desafiantes que me permitan seguir creciendo profesionalmente y contribuir con soluciones tecnológicas que generen un impacto positivo.</p>
+                    <a href="#proyectos" class="btn">Ver mis proyectos</a>
+                </div>
+                <div class="about-img">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Habilidades -->
+    <section id="habilidades" class="skills">
+        <div class="container">
+            <h2>Mis Habilidades</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fab fa-java"></i>
+                    </div>
+                    <h3>Java</h3>
+                    <p>Experiencia en desarrollo de aplicaciones empresariales con Java EE, Spring Framework y Hibernate.</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fab fa-python"></i>
+                    </div>
+                    <h3>Python</h3>
+                    <p>Desarrollo de aplicaciones, scripts de automatización y soluciones de ciencia de datos con Python.</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Inteligencia Artificial</h3>
+                    <p>Desarrollo de modelos de machine learning, redes neuronales y algoritmos de inteligencia artificial.</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Bases de Datos</h3>
+                    <p>Manejo de bases de datos SQL y NoSQL como MySQL, PostgreSQL, MongoDB y Redis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proyectos -->
+    <section id="proyectos" class="projects">
+        <div class="container">
+            <h2>Mis Proyectos</h2>
+            
+            <div class="project">
+                <div class="project-img">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="project-info">
+                    <h3>Sistema de Recomendación con IA</h3>
+                    <p>Desarrollo de un sistema de recomendación inteligente utilizando algoritmos de machine learning. El sistema analiza patrones de comportamiento y preferencias para sugerir contenido personalizado a los usuarios.</p>
+                    <p><strong>Tecnologías utilizadas:</strong> Python, TensorFlow, Scikit-learn, Pandas, Flask</p>
+                    <a href="#" class="btn">Ver detalles</a>
+                </div>
+            </div>
+            
+            <div class="project">
+                <div class="project-img">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="project-info">
+                    <h3>Plataforma de Análisis de Datos</h3>
+                    <p>Diseño e implementación de una plataforma para el análisis y visualización de grandes volúmenes de datos. La solución permite a las empresas tomar decisiones basadas en datos de manera eficiente.</p>
+                    <p><strong>Tecnologías utilizadas:</strong> Java, Spring Boot, React, MongoDB, D3.js</p>
+                    <a href="#" class="btn">Ver detalles</a>
+                </div>
+            </div>
+            
+            <div class="project">
+                <div class="project-img">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="project-info">
+                    <h3>Aplicación Móvil de Gestión de Tareas</h3>
+                    <p>Desarrollo de una aplicación móvil para la gestión inteligente de tareas que utiliza técnicas de IA para priorizar actividades y optimizar el tiempo de los usuarios.</p>
+                    <p><strong>Tecnologías utilizadas:</strong> Python, Kivy, SQLite, Algorithms</p>
+                    <a href="#" class="btn">Ver detalles</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="contact">
+        <div class="container">
+            <h2>Contacto</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>¡Hablemos!</h3>
+                    <p>Estoy interesada en oportunidades de trabajo freelance, proyectos de investigación colaborativos y propuestas laborales en el área de desarrollo de software e inteligencia artificial.</p>
+                    <p><i class="fas fa-envelope"></i> maria.luna03@usc.edu.co</p>
+                    <p><i class="fas fa-phone"></i> +57 310 428 1227</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Colombia</p>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Nombre</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mensaje</label>
+                            <textarea id="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p>&copy; 2025 María del Mar Luna Castañeda. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
